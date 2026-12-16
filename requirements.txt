@@ -1,0 +1,15 @@
+# Monte Carlo Image Lab — Streamlit Community Cloud deployment
+#
+# Direct dependencies of app.py:
+#   streamlit, numpy, pillow, requests
+#
+# Streamlit Community Cloud (community.streamlit.io) installs
+# requirements.txt with `pip install -r requirements.txt` at deploy time.
+# The base image is Python 3.11 (as of 2025).  Versions below are the
+# ones verified to work together; they are pinned to the minor version
+# so that a future major release cannot silently break the app.
+
+streamlit>=1.68,<2
+numpy>=2.0,<3
+pillow>=11.0,<12
+requests>=2.32,<3
