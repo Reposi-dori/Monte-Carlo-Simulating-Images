@@ -7,7 +7,7 @@ estimator.
 
 This is the interactive supplementary material for:
 
-> Schwaerzel, D. and Mayer, G. (2027, in preparation).
+> Schwaerzel, D. and Mayer, B. (2027, in preparation).
 > *Separating Monte Carlo noise from model differences: an effective
 > estimator for comparing radiative-transport simulations.*
 > *Geosci. Model Dev.*
