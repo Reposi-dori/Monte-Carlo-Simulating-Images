@@ -19,8 +19,8 @@ This is the interactive supplementary material for:
 The app treats two grayscale images as if each were the output of a
 noise-free radiative-transfer simulation.  It then:
 
-1. **Shows the two example images** and their "true" (noise-free) values:
-   RMSD, Variability, and Mean.
+1. **Shows the two example images** (stock photos from [Pixabay](https://pixabay.com)  — see "Example image sources" below) and their
+   "true" (noise-free) values: RMSD, Variability, and Mean.
 2. **Runs a Monte Carlo photon simulation** on both images at a user-chosen
    photon budget (photons per pixel, 0.01–50).  The result is a pair of
    noisy images.
@@ -37,7 +37,7 @@ noise-free radiative-transfer simulation.  It then:
 
 The key message: the naive estimator is **biased** (the MC noise inflates
 the measured difference), while the effective estimator is **unbiased**
-and gives an honest error bar from a single run — no convergence study
+and gives an conservative error bar from a single run — no convergence study
 needed.
 
 ---
@@ -92,8 +92,8 @@ measured quantity to remove the bias.
 ```
 streamlit_MCimages_upoadready/
 ├── app.py              # the Streamlit application
-├── image1_cat.jpg      # example image 1 (Pixabay stock photo)
-├── image2.jpg          # example image 2 (Pixabay stock photo)
+├── image1_cat.jpg      # example image 1 (Pixabay stock photo, not the author's — see "Example image sources")
+├── image2.jpg          # example image 2 (Pixabay stock photo, not the author's — see "Example image sources")
 ├── requirements.txt    # Python dependencies
 ├── LICENSE             # MIT License
 ├── .gitignore
@@ -128,52 +128,6 @@ The app opens in your browser at `http://localhost:8501`.
 
 ---
 
-## Deploying to Streamlit Community Cloud
-
-[Streamlit Community Cloud](https://community.streamlit.io/) hosts Streamlit
-apps for free.  The app is fully self-contained (no external services, no
-API keys, no environment variables), so deployment is straightforward.
-
-### Steps
-
-1. **Create a GitHub (or GitLab) repository** and push this folder's
-   contents to it:
-
-   ```bash
-   cd streamlit_MCimages_upoadready
-   git init
-   git add app.py image1_cat.jpg image2.jpg requirements.txt .gitignore README.md
-   git commit -m "Monte Carlo Image Lab — deployment-ready"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
-
-2. **Sign in to Streamlit Community Cloud** at
-   [https://community.streamlit.io](https://community.streamlit.io) with
-   your GitHub account.
-
-3. **Create a new app** and select the repository you just pushed.
-   Streamlit will detect `app.py` and `requirements.txt` automatically.
-
-4. **Deploy.**  Streamlit installs the dependencies from
-   `requirements.txt` and launches the app.  You will get a public URL
-   like `https://<app-name>.streamlit.app`.
-
-### Deployment notes
-
-- **No secrets or environment variables** are needed.
-- The two example images are bundled in the repository (total ~150 KB),
-  so no external image hosting is required.
-- The app has a **network fallback** that fetches the example images from
-  Pixabay if the local files are missing, but this is not needed for
-  normal deployment.
-- The app is **stateless** between user sessions (the only session state
-  is a random seed for the Monte Carlo simulation), so it scales
-  horizontally without any shared storage.
-
----
-
 ## Using the application
 
 1. **Example images** — scroll down to see the two noise-free example
@@ -199,23 +153,21 @@ API keys, no environment variables), so deployment is straightforward.
   photons total).  At the default 0.4 photons/pixel the simulation runs
   in well under a second; at 50 photons/pixel it takes a few seconds.
 - **Memory:** each simulation allocates a handful of 240,000-element
-  float64 arrays (~2 MB each).  This is well within the memory limits of
-  Streamlit Community Cloud.
+  float64 arrays (~2 MB each).
 - **Simultaneous users:** each user session runs independently.  The
   Monte Carlo simulation is CPU-bound but fast (< 1 s at the default
-  photon budget), so the free tier's compute limits are unlikely to be
-  hit under normal use.
+  photon budget).
 
 ---
 
 ## References
 
-- Mayer, G. (2009). *Monte Carlo methods for radiative transfer in
+- Mayer, B. (2009). *Monte Carlo methods for radiative transfer in
   atmospheric and oceanic sciences — self-contained lecture notes.*
   DLR, Report 2009-10.
   [https://elib.dlr.de/59646/1/2009-Mayer_A9RA3_tmp.pdf](https://elib.dlr.de/59646/1/2009-Mayer_A9RA3_tmp.pdf)
 
-- Schwaerzel, D. and Mayer, G. (2027, in preparation). *Separating Monte
+- Schwaerzel, D. and Mayer, B. (2027, in preparation). *Separating Monte
   Carlo noise from model differences: an effective estimator for
   comparing radiative-transport simulations.* Geosci. Model Dev.
 
@@ -227,19 +179,19 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Credit
 
-All of the Monte Carlo image simulation, the naive and effective
-estimators, the example images, and this interactive app were created by
+The Monte Carlo image simulation, the naive and effective
+estimators, and this interactive app were created by
 **Dorothea Schwaerzel**.
 
 ## Example image sources
 
-The two example photos are stock images from
-[Pixabay](https://pixabay.com), used here only as a neutral grayscale
-test pattern.  They are licensed under the [Pixabay Content
+The two example photos were **not taken by the author**.  They are stock
+images from [Pixabay](https://pixabay.com), used here only as a neutral
+grayscale test pattern.  They are licensed under the [Pixabay Content
 License](https://pixabay.com/service/license-v2/) and are distributed with
 this repository:
 
 | File | Source |
 |---|---|
 | `image1_cat.jpg` | [Pixabay — "Cat" (2022)](https://pixabay.com/photos/cat-7489398/) |
-| `image2.jpg` | [Pixabay — "11 18 48 660" (2026)](https://pixabay.com/photos/11-18-48-660-960-720/) |
+| `image2.jpg` | [Pixabay stock image](https://cdn.pixabay.com/photo/2026/02/23/11/18/11-18-48-660_960_720.jpg) |

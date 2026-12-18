@@ -11,9 +11,11 @@ affects the two image statistics used in the radiative-transfer work:
 and how the *effective* (bias-corrected) estimator gives a much more
 reliable value and error bar than the *naive* estimator.
 
-All of the Monte Carlo image simulation, the naive and effective
-estimators, and the layout of this app were created by
-Dorothea Schwaerzel.
+The Monte Carlo image simulation, the naive and effective estimators,
+and the layout of this app were created by Dorothea Schwaerzel.
+The example photos are stock images from Pixabay and are not the
+author's own work; see the "Credit" section at the bottom of the app
+and the README for the exact sources and licenses.
 """
 
 import io
@@ -314,9 +316,19 @@ true_bias = true_mean2 - true_mean1
 
 col_a, col_b = st.columns(2)
 with col_a:
-    show_gray_image(gray1, "Example image 1 (noise-free)", 0, 255)
+    show_gray_image(
+        gray1,
+        "Example image 1 (noise-free) — photo: "
+        "[\"Cat\" (2022), Pixabay](https://pixabay.com/photos/cat-7489398/)",
+        0, 255,
+    )
 with col_b:
-    show_gray_image(gray2, "Example image 2 (noise-free)", 0, 255)
+    show_gray_image(
+        gray2,
+        "Example image 2 (noise-free) — photo: "
+        "[Pixabay stock image](https://cdn.pixabay.com/photo/2026-02-23-11-18-11-18-48-660_960_720.jpg)",
+        0, 255,
+    )
 
 # The "true" values sit right next to the images, in a row of metrics.
 # The [?] tooltips define the quantities (section 5 has the full
@@ -864,7 +876,9 @@ st.divider()
 st.subheader("How Monte Carlo simulations of images are done")
 st.markdown(
     """
-**The example images.** The two stock photos are ordinary pictures.  For
+**The example images.** The two example photos were **not taken by the
+author**; they are stock images from [Pixabay](https://pixabay.com)
+(see the Credit section below for the exact sources and licenses).  For
 the lab they are simply **resized to a 600 × 400 grid** and converted to
 **grayscale** (one number per pixel, 0 = black, 255 = white).  We then
 treat those pixel values as if they were the *true* output of a
@@ -916,7 +930,7 @@ unbiased and available **for free** from the same simulation that
 produced the noisy image — and it is exactly what the *effective*
 estimator subtracts out.
 
-> 📚 **Reference:** Mayer, G. (2009). *Monte Carlo methods for radiative
+> 📚 **Reference:** Mayer, B. (2009). *Monte Carlo methods for radiative
 > transfer in atmospheric and oceanic sciences — self-contained
 > lecture notes.*  DLR, Report 2009-10.
 > [https://elib.dlr.de/59646/1/2009-Mayer_A9RA3_tmp.pdf](https://elib.dlr.de/59646/1/2009-Mayer_A9RA3_tmp.pdf)
@@ -925,19 +939,24 @@ estimator subtracts out.
 
 ### Credit
 
-> **All of the Monte Carlo image simulation, the naive and effective
-> estimators, the example images, and this interactive app were created
+> **The Monte Carlo image simulation, the naive and effective
+> estimators, and this interactive app were created
 > by Dorothea Schwaerzel.**
 >
 > The two example photos are stock images from
 > [Pixabay](https://pixabay.com), used here only as a neutral grayscale
-> test pattern.
+> test pattern. They are licensed under the [Pixabay Content
+> License](https://pixabay.com/service/license-v2/):
+>
+> - `image1_cat.jpg`: ["Cat" (2022)](https://pixabay.com/photos/cat-7489398/)
+> - `image2.jpg`: ["Daisy"](https://cdn.pixabay.com/photo/2026/02/23/11/18/11-18-48-660_960_720.jpg)
 """
 )
 
 st.divider()
 st.caption(
-    "Monte Carlo Image Lab — created by Dorothea Schwaerzel. "
+    "Monte Carlo Image Lab — app and estimators by Dorothea Schwaerzel. "
     "Estimators ported from `methods_paper_draft.ipynb` (section "
-    "“1. Image examples”)."
+    "“1. Image examples”). Example photos: stock images from "
+    "[Pixabay](https://pixabay.com), see Credit above for sources."
 )
